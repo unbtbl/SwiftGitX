@@ -57,6 +57,34 @@ public enum SwiftGitXRuntime {
     }
 }
 
+// MARK: - Server Timeout Configuration
+
+import CSwiftGitXHelpers
+
+extension SwiftGitXRuntime {
+    /// Sets the TCP connect timeout for all git network operations.
+    ///
+    /// When connecting to a remote server, libgit2 will give up after this
+    /// many milliseconds if a TCP connection cannot be established. Pass `0`
+    /// to restore the system default (no timeout).
+    ///
+    /// - Parameter milliseconds: Connect timeout in milliseconds.
+    public static func setServerConnectTimeout(milliseconds: Int32) {
+        swiftgitx_set_server_connect_timeout(milliseconds)
+    }
+
+    /// Sets the server response timeout for all git network operations.
+    ///
+    /// Once connected, if the server does not respond within this many
+    /// milliseconds, the operation fails. Pass `0` to restore the system
+    /// default (no timeout).
+    ///
+    /// - Parameter milliseconds: Server response timeout in milliseconds.
+    public static func setServerTimeout(milliseconds: Int32) {
+        swiftgitx_set_server_timeout(milliseconds)
+    }
+}
+
 extension SwiftGitXError.Operation {
     public static let initialize = Self(rawValue: "initialize")
     public static let shutdown = Self(rawValue: "shutdown")
